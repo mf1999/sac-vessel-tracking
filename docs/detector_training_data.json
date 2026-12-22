@@ -1,0 +1,77 @@
+{
+ "note": "The data of the detector RFDETRLargeVesselMega. reference: BibTeX keys of docs/detector_datasets.bib. license: as stated by the authors of the dataset. sequences: the sequences of this dataset in the training and the validation data of the detector, each with all its frames. The validation data also hold 1,052 frames of a sequence that is not in the dataset.",
+ "images": {
+  "train": 306414,
+  "val": 79867
+ },
+ "datasets": [
+  {"name": "KOLOMVERSE", "images": 147681, "reference": "nanda2024kolomverse", "license": "none stated"},
+  {"name": "PoLaRIS", "images": 37237, "reference": "choi2024polaris", "license": "none stated"},
+  {"name": "Open Images V7, boat images", "images": 27242, "reference": "kuznetsova2020openimages", "license": "annotations CC BY 4.0, images their own licenses"},
+  {"name": "SMD-Plus, onshore and onboard", "images": 16735, "reference": "kim2022smdplus, prasad2017smd", "license": "none stated"},
+  {"name": "SPSCD", "images": 13819, "reference": "petkovic2023spscd", "license": "scientific use only"},
+  {"name": "ABOships-PLUS", "images": 7842, "reference": "iancu2023abosplus", "license": "CC BY 4.0"},
+  {"name": "MODD2", "images": 6483, "reference": "bovcon2018modd2", "license": "none stated"},
+  {"name": "SeaShips (7000 images)", "images": 5230, "reference": "shao2018seaships", "license": "none stated"},
+  {"name": "COCO, boat images", "images": 2517, "reference": "lin2014coco", "license": "annotations CC BY 4.0, images their own licenses"},
+  {"name": "LaRS", "images": 2353, "reference": "zust2023lars", "license": "CC BY-NC 4.0, scientific use only"},
+  {"name": "MBZIRC trials, Rijeka (own recordings)", "images": 1226, "reference": null, "license": "not public"},
+  {"name": "FloW-Img", "images": 1200, "reference": "cheng2021flow", "license": "none stated"},
+  {"name": "A static-camera set", "images": 915, "reference": null, "license": "not public"}
+ ],
+ "earlier_version_of_this_dataset": {
+  "train": 35934,
+  "val": 12946
+ },
+ "sequences": {
+  "train": [
+   "ovl1_0001",
+   "ovl1_0002",
+   "ovl1_0003",
+   "ovl1_0004",
+   "ovl1_0005",
+   "ovl1_0006",
+   "ovl1_0007",
+   "ovl1_0009",
+   "ovl2_0001",
+   "ovl2_0002",
+   "ovl2_0004",
+   "ovl2_0005",
+   "ovl2_0006",
+   "ovl2_0009",
+   "ovl3_0001",
+   "ovl3_0002",
+   "ovl4_0001",
+   "ovl5_0001",
+   "ovl5_0002",
+   "ovl5_0003",
+   "vid1_0001",
+   "vid2_0002",
+   "vid2_0003",
+   "vid2_0004",
+   "vid2_0006",
+   "vid2_0007",
+   "vid2_0008",
+   "vid3_0001",
+   "vid3_0002",
+   "vid3_0004",
+   "vid3_0007",
+   "vid3_0011",
+   "vid3_0012"
+  ],
+  "val": [
+   "ovl1_0008",
+   "ovl2_0003",
+   "ovl2_0007",
+   "ovl2_0008",
+   "ovl4_0002",
+   "ovl4_0003",
+   "vid2_0001",
+   "vid2_0009",
+   "vid3_0006",
+   "vid3_0008",
+   "vid3_0009",
+   "vid3_0010"
+  ]
+ }
+}

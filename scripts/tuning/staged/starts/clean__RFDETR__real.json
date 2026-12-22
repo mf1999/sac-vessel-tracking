@@ -1,0 +1,28 @@
+{
+ "source": "Start of the staged search of RFDETRLargeVesselMega|clipreid_sibenikreid418: the parameters of an earlier tuning round of TrackTrack, both modifications off",
+ "params": {
+  "det_thr": 0.7375960495065376,
+  "init_thr": 0.29395789702335057,
+  "match_thr": 0.9257469664986726,
+  "reduce_step": 0.0971743345028057,
+  "penalty_p": 0.44786098463618196,
+  "penalty_q": 0.4,
+  "tai_thr": 0.5219531024640484,
+  "min_len": 3,
+  "min_box_area": 100,
+  "max_time_lost": 243,
+  "w_iou": 0.26106893309833556,
+  "w_cos": 0.7389310669016644,
+  "w_conf": 0.17011160080826146,
+  "w_angle": 0.15812912221955755,
+  "iou_gate": 0.1170231039863884,
+  "delta_t": 8,
+  "feat_alpha": 0.9148124942987227,
+  "kf_std_pos": 0.1212694203940438,
+  "kf_std_vel": 0.0018907482598660545,
+  "cmc_enabled": false,
+  "zero_wh_vel_when_lost": false,
+  "uncert_enable": false,
+  "edge_enable": false
+ }
+}

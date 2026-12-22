@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.so
+.venv/
+venv/
+
+# Inputs that are not in this repository (docs/data.md): the dataset and the model weights
+/MOTdataset
+/weights
+*.pt
+*.pth
+*.onnx
+
+# Local data (scripts/seq_io.py, LOCAL_DATA): data roots of the searches, reruns, FVessel frames and labels
+/local_data
+
+# Caches that the scripts write: the ReID embeddings and the features of the estimator
+results/reid_embedding_cache
+results/uncert/features/
+results/fvessel/reid_embedding_cache/
+
+# Files with the GT boxes, which come with the dataset (docs/data.md)
+det_GT*.txt
+tracktrack__GT*.txt
+
+# Optuna databases (the trial logs and the selected parameters are in the repository) and logs
+*.db
+*.lock
+*.log
+events.out.tfevents.*
+
+# Editors and tools
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db

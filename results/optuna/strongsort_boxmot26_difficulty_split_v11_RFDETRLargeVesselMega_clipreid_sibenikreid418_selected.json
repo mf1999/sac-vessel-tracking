@@ -1,0 +1,128 @@
+{
+ "study": "strongsort_boxmot26_difficulty_split_v11_RFDETRLargeVesselMega_clipreid_sibenikreid418",
+ "rule": "select_boxmot.py docstring",
+ "margin": 2.0,
+ "selected_trial": 299,
+ "rule_result": 299,
+ "start_trial": 0,
+ "params": {
+  "asso_func": "ciou",
+  "centroid_max_distance": 0.05,
+  "ema_alpha": 0.8505133044760147,
+  "fuse_detection_score": false,
+  "fuse_iou": false,
+  "gating_only_position": true,
+  "geometric_recovery_max_age": 17,
+  "kalman.noise.initial_position_scale": 0.16039353707451537,
+  "kalman.noise.initial_velocity_scale": 3.442497696685709,
+  "kalman.noise.measurement_noise_scale": 6.576767488896383,
+  "kalman.noise.process_position_scale": 0.40061131294657754,
+  "kalman.noise.process_velocity_scale": 0.27457870564513714,
+  "kalman.type": "xywh",
+  "max_age": 70,
+  "max_cos_dist": 0.5901172199286038,
+  "max_iou_dist": 0.3884874143773258,
+  "mc_lambda": 0.98,
+  "min_conf": 0.4523249007758726,
+  "motion_fusion": "gate",
+  "motion_fusion_gate_scale": 8.821110710955805,
+  "n_init": 10,
+  "nn_budget": 444,
+  "output_coast_frames": 0,
+  "use_cmc": false,
+  "kalman.noise.measurement_confidence_floor": []
+ },
+ "train": {
+  "IDSW": 20.0,
+  "ID_reuse": 13.0,
+  "FN": 4284.0,
+  "FP": 1258.0,
+  "HOTA_mean": 0.8572,
+  "J": 32.875
+ },
+ "val": {
+  "IDSW": 18.0,
+  "ID_reuse": 4.0,
+  "FN": 1454.0,
+  "FP": 254.0,
+  "HOTA_mean": 0.8210277172693983,
+  "J": 21.793
+ },
+ "start": {
+  "train": {
+   "IDSW": 22.0,
+   "ID_reuse": 28.0,
+   "FN": 4300.0,
+   "FP": 1367.0,
+   "HOTA_mean": 0.8416,
+   "J": 50.0
+  },
+  "val": {
+   "IDSW": 14.0,
+   "ID_reuse": 12.0,
+   "FN": 1496.0,
+   "FP": 419.0,
+   "HOTA_mean": 0.7939711862215634,
+   "J": 26.0
+  }
+ },
+ "candidates": [
+  {
+   "trial": 155,
+   "train": {
+    "IDSW": 20.0,
+    "ID_reuse": 13.0,
+    "FN": 4191.0,
+    "FP": 1275.0,
+    "HOTA_mean": 0.8576,
+    "J": 32.799
+   },
+   "val": {
+    "IDSW": 22.0,
+    "ID_reuse": 5.0,
+    "FN": 1432.0,
+    "FP": 287.0,
+    "HOTA_mean": 0.8172363713497174,
+    "J": 26.804
+   }
+  },
+  {
+   "trial": 211,
+   "train": {
+    "IDSW": 18.0,
+    "ID_reuse": 14.0,
+    "FN": 4175.0,
+    "FP": 1256.0,
+    "HOTA_mean": 0.8596,
+    "J": 31.764
+   },
+   "val": {
+    "IDSW": 24.0,
+    "ID_reuse": 6.0,
+    "FN": 1408.0,
+    "FP": 309.0,
+    "HOTA_mean": 0.8131533608113768,
+    "J": 29.802
+   }
+  },
+  {
+   "trial": 299,
+   "train": {
+    "IDSW": 20.0,
+    "ID_reuse": 13.0,
+    "FN": 4284.0,
+    "FP": 1258.0,
+    "HOTA_mean": 0.8572,
+    "J": 32.875
+   },
+   "val": {
+    "IDSW": 18.0,
+    "ID_reuse": 4.0,
+    "FN": 1454.0,
+    "FP": 254.0,
+    "HOTA_mean": 0.8210277172693983,
+    "J": 21.793
+   }
+  }
+ ]
+}

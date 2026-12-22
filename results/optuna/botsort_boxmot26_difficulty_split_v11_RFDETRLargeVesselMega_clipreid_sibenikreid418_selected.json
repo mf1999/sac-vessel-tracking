@@ -1,0 +1,114 @@
+{
+ "study": "botsort_boxmot26_difficulty_split_v11_RFDETRLargeVesselMega_clipreid_sibenikreid418",
+ "rule": "select_boxmot.py docstring",
+ "margin": 2.0,
+ "selected_trial": 0,
+ "rule_result": 0,
+ "start_trial": 0,
+ "params": {
+  "alpha_fixed_emb": 0.5088306497378985,
+  "appearance_thresh": 0.10683796323722256,
+  "asso_func": "giou",
+  "centroid_max_distance": 0.05,
+  "duplicate_distance_thresh": 0.0625747963516058,
+  "fuse_first_associate": false,
+  "fuse_iou": false,
+  "fuse_second_associate": false,
+  "fuse_unconfirmed_associate": false,
+  "kalman.noise.initial_position_scale": 0.6291266248139585,
+  "kalman.noise.initial_velocity_scale": 6.291863890979978,
+  "kalman.noise.measurement_noise_scale": 0.44372612662551913,
+  "kalman.noise.process_position_scale": 0.6080853392450697,
+  "kalman.noise.process_velocity_scale": 0.1568857946425449,
+  "kalman.type": "xyscr",
+  "match_thresh": 0.7991963560233946,
+  "max_lost_frames": 109,
+  "motion_fusion": "off",
+  "motion_fusion_gate_scale": 1.0,
+  "motion_fusion_lambda": 0.98,
+  "motion_fusion_only_position": false,
+  "new_track_thresh": 0.1216577893970073,
+  "proximity_thresh": 0.700372897771985,
+  "second_match_thresh": 0.8350795173738963,
+  "track_high_thresh": 0.6510977199146384,
+  "track_low_thresh": 0.2799055336341428,
+  "unconfirmed_emb_scale": 1.5510934366966338,
+  "unconfirmed_match_thresh": 0.16353171067612016,
+  "use_cmc": false,
+  "use_embeddings": true
+ },
+ "train": {
+  "IDSW": 18.0,
+  "ID_reuse": 13.0,
+  "FN": 3197.0,
+  "FP": 1760.0,
+  "HOTA_mean": 0.8635,
+  "J": 31.0
+ },
+ "val": {
+  "IDSW": 12.0,
+  "ID_reuse": 4.0,
+  "FN": 987.0,
+  "FP": 548.0,
+  "HOTA_mean": 0.8472416917251916,
+  "J": 16.0
+ },
+ "start": {
+  "train": {
+   "IDSW": 18.0,
+   "ID_reuse": 13.0,
+   "FN": 3197.0,
+   "FP": 1760.0,
+   "HOTA_mean": 0.8635,
+   "J": 31.0
+  },
+  "val": {
+   "IDSW": 12.0,
+   "ID_reuse": 4.0,
+   "FN": 987.0,
+   "FP": 548.0,
+   "HOTA_mean": 0.8472416917251916,
+   "J": 16.0
+  }
+ },
+ "candidates": [
+  {
+   "trial": 0,
+   "train": {
+    "IDSW": 18.0,
+    "ID_reuse": 13.0,
+    "FN": 3197.0,
+    "FP": 1760.0,
+    "HOTA_mean": 0.8635,
+    "J": 31.0
+   },
+   "val": {
+    "IDSW": 12.0,
+    "ID_reuse": 4.0,
+    "FN": 987.0,
+    "FP": 548.0,
+    "HOTA_mean": 0.8472416917251916,
+    "J": 16.0
+   }
+  },
+  {
+   "trial": 99,
+   "train": {
+    "IDSW": 17.0,
+    "ID_reuse": 11.0,
+    "FN": 3381.0,
+    "FP": 1600.0,
+    "HOTA_mean": 0.8643,
+    "J": 31.704
+   },
+   "val": {
+    "IDSW": 16.0,
+    "ID_reuse": 4.0,
+    "FN": 1069.0,
+    "FP": 468.0,
+    "HOTA_mean": 0.8291407697101111,
+    "J": 21.642
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "source": "Start of the staged search of GTerr050|oracle: the parameters of an earlier tuning round of TrackTrack, both modifications off",
+ "params": {
+  "det_thr": 0.5215242468753926,
+  "init_thr": 0.7814067677610557,
+  "match_thr": 0.8430571463534406,
+  "reduce_step": 0.053038836089837546,
+  "penalty_p": 0.4074454146580499,
+  "penalty_q": 0.4,
+  "tai_thr": 0.3099737335955085,
+  "min_len": 1,
+  "min_box_area": 100,
+  "max_time_lost": 138,
+  "w_iou": 0.2602291816485981,
+  "w_cos": 0.7397708183514019,
+  "w_conf": 0.3999912132436922,
+  "w_angle": 0.030483214654498873,
+  "iou_gate": 1.5626738457414496e-05,
+  "delta_t": 3,
+  "feat_alpha": 0.7942137197559843,
+  "kf_std_pos": 0.3287169333323689,
+  "kf_std_vel": 0.0011033122517905918,
+  "cmc_enabled": false,
+  "zero_wh_vel_when_lost": false,
+  "uncert_enable": false,
+  "edge_enable": false
+ }
+}

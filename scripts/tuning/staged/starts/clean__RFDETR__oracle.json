@@ -1,0 +1,28 @@
+{
+ "source": "Start of the staged search of RFDETRLargeVesselMega|oracle: the parameters of an earlier tuning round of TrackTrack, both modifications off",
+ "params": {
+  "det_thr": 0.4357317385618394,
+  "init_thr": 0.6361493865126543,
+  "match_thr": 0.8857966994249356,
+  "reduce_step": 0.03667212567164109,
+  "penalty_p": 0.33795930957486725,
+  "penalty_q": 0.4,
+  "tai_thr": 0.1602142672771994,
+  "min_len": 2,
+  "min_box_area": 100,
+  "max_time_lost": 99,
+  "w_iou": 0.13000600270917262,
+  "w_cos": 0.8699939972908274,
+  "w_conf": 0.29703430629164296,
+  "w_angle": 0.15938575739082547,
+  "iou_gate": 0.0778667660366922,
+  "delta_t": 4,
+  "feat_alpha": 0.9057610092573285,
+  "kf_std_pos": 0.049116404624967476,
+  "kf_std_vel": 0.00055045092268666,
+  "cmc_enabled": false,
+  "zero_wh_vel_when_lost": false,
+  "uncert_enable": false,
+  "edge_enable": false
+ }
+}

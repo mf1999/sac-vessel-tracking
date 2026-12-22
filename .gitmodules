@@ -1,0 +1,10 @@
+[submodule "TrackTrack"]
+	path = TrackTrack
+	url = https://github.com/mf1999/TrackTrack.git
+[submodule "boxmot"]
+	path = boxmot
+	url = https://github.com/mf1999/boxmot.git
+	branch = sibenik
+[submodule "rf-detr"]
+	path = rf-detr
+	url = https://github.com/roboflow/rf-detr.git

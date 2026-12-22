@@ -1,0 +1,28 @@
+{
+ "source": "Start of the staged search of GT|clipreid_sibenikreid418: the parameters of an earlier tuning round of TrackTrack, both modifications off",
+ "params": {
+  "det_thr": 0.41559481225575007,
+  "init_thr": 0.2786767517679285,
+  "match_thr": 0.8950933003705687,
+  "reduce_step": 0.027713182181863256,
+  "penalty_p": 0.04046223859735281,
+  "penalty_q": 0.4,
+  "tai_thr": 0.837690456491396,
+  "min_len": 1,
+  "min_box_area": 100,
+  "max_time_lost": 216,
+  "w_iou": 0.17549893542017092,
+  "w_cos": 0.8245010645798291,
+  "w_conf": 0.275363076214422,
+  "w_angle": 0.336638623342354,
+  "iou_gate": 0.009207726910023629,
+  "delta_t": 6,
+  "feat_alpha": 0.994760550033685,
+  "kf_std_pos": 0.38190000916466327,
+  "kf_std_vel": 0.0006262747002945963,
+  "cmc_enabled": false,
+  "zero_wh_vel_when_lost": false,
+  "uncert_enable": false,
+  "edge_enable": false
+ }
+}

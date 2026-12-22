@@ -1,0 +1,90 @@
+{
+ "study": "ocsort_boxmot26_difficulty_split_v11_RFDETRLargeVesselMega",
+ "rule": "select_boxmot.py docstring",
+ "margin": 2.0,
+ "selected_trial": 0,
+ "rule_result": 0,
+ "start_trial": 0,
+ "params": {
+  "asso_func": "iou",
+  "byte_iou_threshold": null,
+  "centroid_max_distance": 0.05,
+  "delta_t": 10,
+  "det_thresh": 0.6468496336218424,
+  "fuse_detection_score": false,
+  "inertia": 0.5639703040993784,
+  "iou_threshold": 0.08793787906821476,
+  "kalman.noise.initial_position_scale": 4.977829285540452,
+  "kalman.noise.initial_velocity_scale": 0.14227122051482605,
+  "kalman.noise.measurement_noise_scale": 0.11018064606700641,
+  "kalman.noise.process_position_scale": 6.549323717409213,
+  "kalman.noise.process_velocity_scale": 9.340232791827294,
+  "kalman.type": "xysr",
+  "max_age": 78,
+  "min_conf": 0.1,
+  "min_hits": 2,
+  "motion_fusion": "off",
+  "motion_fusion_gate_scale": 1.0,
+  "motion_fusion_lambda": 0.98,
+  "motion_fusion_only_position": false,
+  "ocr_iou_threshold": 0.28682206777930985,
+  "oru": true,
+  "use_byte": false,
+  "use_cmc": false
+ },
+ "train": {
+  "IDSW": 36.0,
+  "ID_reuse": 7.0,
+  "FN": 4695.0,
+  "FP": 804.0,
+  "HOTA_mean": 0.8672,
+  "J": 43.0
+ },
+ "val": {
+  "IDSW": 21.0,
+  "ID_reuse": 4.0,
+  "FN": 1483.0,
+  "FP": 188.0,
+  "HOTA_mean": 0.8375961880297437,
+  "J": 25.0
+ },
+ "start": {
+  "train": {
+   "IDSW": 36.0,
+   "ID_reuse": 7.0,
+   "FN": 4695.0,
+   "FP": 804.0,
+   "HOTA_mean": 0.8672,
+   "J": 43.0
+  },
+  "val": {
+   "IDSW": 21.0,
+   "ID_reuse": 4.0,
+   "FN": 1483.0,
+   "FP": 188.0,
+   "HOTA_mean": 0.8375961880297437,
+   "J": 25.0
+  }
+ },
+ "candidates": [
+  {
+   "trial": 0,
+   "train": {
+    "IDSW": 36.0,
+    "ID_reuse": 7.0,
+    "FN": 4695.0,
+    "FP": 804.0,
+    "HOTA_mean": 0.8672,
+    "J": 43.0
+   },
+   "val": {
+    "IDSW": 21.0,
+    "ID_reuse": 4.0,
+    "FN": 1483.0,
+    "FP": 188.0,
+    "HOTA_mean": 0.8375961880297437,
+    "J": 25.0
+   }
+  }
+ ]
+}
