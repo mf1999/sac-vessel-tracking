@@ -4,24 +4,30 @@ paper_tables.py
 Print the tables of the paper, with the table numbers of the paper, from the files of this repository.
 
     python scripts/analysis/paper_tables.py                       # every table
-    python scripts/analysis/paper_tables.py --table 3 C.3         # these tables only
+    python scripts/analysis/paper_tables.py --table 4 C.3         # these tables only
     python scripts/analysis/paper_tables.py --table text          # numbers that only the text of the paper gives
 
     1               dataset statistics                            GT files
     2               the rules and how often each one acts         rule_counts.py (it runs the tracker)
-    3, C.1, C.2     the eleven runs on test, train and val        track files, evaluated here
+    3               computational cost per frame                   time_per_frame.py (the times; it needs a GPU)
+    4, C.1, C.2     the eleven runs on test, train and val        track files, evaluated here
+    5               without and with both modifications           track files, evaluated here
     C.3             identity errors on each test sequence         track files, evaluated here
-    4, 5, B.1       ablation, controlled inputs                   results/optuna/tracktrack_unlocked_entries.json
-    6               FVessel                                       results/fvessel/metrics.json
+    6, 7, B.1       ablation, controlled inputs                   results/optuna/tracktrack_unlocked_entries.json
+    8               FVessel                                       results/fvessel/metrics.json
     A.1, A.2        training data of the detector                 docs/detector_training_data.json
-    D.1 to D.4      parameters of the selected configuration      results/optuna/tracktrack_unlocked_entries.json
-    D.5             fixed constants of the two modifications      the two libraries in scripts/
+    D.1             main parameters                               results/optuna/tracktrack_unlocked_entries.json
 
-Tables 1, 3, A.2, C.1, C.2 and C.3 and ``text`` need ``MOTdataset/`` (the GT and seqinfo.ini, no images). No table needs
+Five tables are not in the paper. They are part of docs/trackers.md, the supplementary material that the paper names:
+
+    S.1 to S.4      all parameters of the rules, their values     results/optuna/tracktrack_unlocked_entries.json
+    S.5             fixed constants of the two modifications      the two libraries in scripts/
+
+Tables 1, 4, 5, A.2, C.1, C.2 and C.3 and ``text`` need ``MOTdataset/`` (the GT and seqinfo.ini, no images). No table needs
 a model or a GPU. ``run_tracktrack.py`` writes the TrackTrack track files again; the metrics in the entries file are
 those of these tracks, from the same evaluator.
 
-A bold value is the best of its column (in Tables 4 and 5, of its role or input).
+A bold value is the best of its column (in Tables 6 and 7, of its role or input).
 """
 from __future__ import annotations
 
@@ -66,6 +72,7 @@ FPS = 25
 
 # ── output ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 def show(number: str, title: str, head, rows) -> None:
+    title += " (not in the paper)" if number.startswith("S.") else ""
     rows = [[str(c) for c in r] for r in rows]
     right = [i and all(not r[i] or r[i].strip("*")[:1].isdigit() for r in rows) for i in range(len(head))]
     print(f"\n## Table {number}: {title}\n")
@@ -167,6 +174,10 @@ def rules() -> None:
     print("\n## Table 2: the rules of the two modifications\n\nRun: python scripts/analysis/rule_counts.py")
 
 
+def cost() -> None:
+    print("\n## Table 3: computational cost per frame\n\nRun: python scripts/analysis/time_per_frame.py")
+
+
 def eleven_runs(number: str, role: str) -> None:
     rows = [role_row(label, role) for *_, label in RUNS]
     cells = bold(rows)
@@ -194,12 +205,23 @@ def each_test_sequence() -> None:
          ("Sequence", "Frames", "GT tracks", "TrackTrack", "Ours"), rows)
 
 
+def paired() -> None:
+    (*_, base), (*_, ours) = RUNS[-2:]
+    rows = []
+    for role in ROLES:
+        diff = [evaluated()[ours, s][0]["err"] - evaluated()[base, s][0]["err"] for s, (r, _) in sequences().items() if r == role]
+        rows.append((role.capitalize(), sum(d < 0 for d in diff), sum(d > 0 for d in diff), sum(d == 0 for d in diff),
+                     *(f"{100 * role_row(label, role)['AssPr']:.1f}" for label in (base, ours))))
+    show("5", "TrackTrack without and with both modifications, sequence by sequence",
+         ("Role", "Fewer identity errors", "More", "Same", "Association precision, without", "With"), rows)
+
+
 def ablation_main() -> None:
     rows = []
     for role in ROLES:
         part = [entry_row(f"{DETECTOR}|{REID}|{m}", role) for m in MODS]
         rows += [(role.capitalize(), name, *c) for name, c in zip(MODS.values(), bold(part))]
-    show("4", "each modification alone on the main input", ("Role", "Run", *HEAD), rows)
+    show("6", "each modification alone on the main input", ("Role", "Run", *HEAD), rows)
 
 
 def _controlled(inputs, mods, last=None) -> list:
@@ -226,7 +248,7 @@ def ablation_controlled() -> None:
                          "knock-out" if e["study"].startswith("ko") else f"trial {e['selected_trial']} of {e['n_trials']}")
     rows = _controlled(((DETECTOR, "oracle", "RF-DETR", "oracle"), ("GT", REID, "GT", "real"), ("GT", "oracle", "GT", "oracle")),
                        MODS, kind)
-    show("5", "each modification alone on the three controlled inputs",
+    show("7", "each modification alone on the three controlled inputs",
          ("Boxes", "ReID", "Run", *CONTROLLED_HEAD, "Row"), rows)
 
 
@@ -243,7 +265,7 @@ def fvessel() -> None:
     for *_, label in RUNS:
         t = d["runs"][label]["total"]
         rows.append({**{c: t[c] for c in COUNTS}, "err": t["IDSW"] + t["ID_reuse"], **{c: t[f"{c}_mean"] for c in MEANS}})
-    show("6", f"the eleven runs on the {d['videos']} videos of FVessel", ("Tracker", "ReID", *HEAD),
+    show("8", f"the eleven runs on the {d['videos']} videos of FVessel", ("Tracker", "ReID", *HEAD),
          [(name, "yes" if reid else "no", *c) for (name, reid, _), c in zip(RUNS, bold(rows))])
     print(f"\n{d['gt_ids']} vessels, {n(d['gt_boxes'])} GT boxes; the detector finds "
           f"{100 * d['gt_boxes_detected_iou50'] / d['gt_boxes']:.1f} % of them.")
@@ -281,59 +303,59 @@ def detector_roles() -> None:
 U = "uncertainty in [0, 1]"
 P_BASE = [
     ("τ_d", "det_thr", "Score above which a box is a high-confidence box (score)."),
-    ("w_IoU", "w_iou", "Weight of the overlap distance in the cost."),
-    ("w_cos", "w_cos", "Weight of the appearance distance in the cost."),
-    ("w_conf", "w_conf", "Weight of the score-trend distance in the cost."),
-    ("w_ang", "w_angle", "Weight of the direction-of-motion distance in the cost."),
+    ("--", "w_iou", "Weight of the overlap distance in the cost."),
+    ("--", "w_cos", "Weight of the appearance distance in the cost."),
+    ("--", "w_conf", "Weight of the score-trend distance in the cost."),
+    ("--", "w_angle", "Weight of the direction-of-motion distance in the cost."),
     ("τ_p", "penalty_p", "Cost added for a low-confidence box (cost units)."),
     ("τ_g", "iou_gate", "A pair whose IoU with the predicted box is at or below this has cost 1 (IoU)."),
     ("τ_m", "match_thr", "Match limit of the first round (cost units)."),
-    ("r", "reduce_step", "Decrease of the match limit after each round (cost units)."),
+    ("--", "reduce_step", "Decrease of the match limit after each round (cost units)."),
     ("α", "feat_alpha", "Base rate of the appearance memory."),
     ("n_min", "min_len", "Number of boxes after which a New track becomes Tracked (boxes)."),
     ("n_lost", "max_time_lost", "Frames for which a Lost track is kept before it ends (frames)."),
-    ("τ_n", "tai_thr", "Overlap limit of the track start (IoU)."),
-    ("--", "init_thr", "Score above which a box can start a track; below τ_d, so it excludes no box here (score)."),
+    ("--", "tai_thr", "Overlap limit of the track start (IoU)."),
+    ("--", "init_thr", "Score above which a box can start a track; below τ_d in both runs, so it excludes no box (score)."),
     ("--", "delta_t", "Look-back of the direction of motion (frames)."),
     ("--", "kf_std_pos", "Noise factor of the Kalman filter for position and size (share of the box size)."),
     ("--", "kf_std_vel", "Noise factor of the Kalman filter for the speeds (share of the box size per frame)."),
 ]
 P_UNCERT = [
     ("λ_u", "unc_w_u", "Weight of the uncertainty in the cost."),
-    ("ε_veto", "unc_wu_le", "Margin of the uncertainty veto (predicted widths)."),
-    ("κ", "unc_kR", "Gain of the uncertain Kalman update."),
+    ("--", "unc_wu_le", "Margin of the uncertainty veto (predicted widths)."),
+    ("κ", "unc_kR", "Gain of the uncertainty in the Kalman update."),
     ("θ_mem", "unc_u_g", f"Uncertainty above which the appearance memory stays unchanged ({U})."),
     ("θ_lost", "unc_u_react", f"Uncertainty above which a Lost track cannot take the box ({U})."),
     ("θ_start", "unc_u_birth", f"Uncertainty above which a box inside a track starts no track ({U})."),
     ("θ_nar", "unc_u_a", f"Uncertainty above which a narrow box is refused ({U})."),
     ("q_nar", "unc_a_q", "A box is narrow when its width is below this share of the predicted width (share)."),
-    ("n_nar", "unc_a_hold", "Frames after which a held track takes the narrow box (frames)."),
-    ("--", "unc_a_keep", "Least IoU of another box with the predicted box that keeps a narrow-box hold running (IoU)."),
-    ("--", "unc_a_vy0", "A kept narrow-box hold sets the vertical speed of the track to zero (switch)."),
-    ("θ_shape", "unc_sr_u", f"Uncertainty below which a shape reset is allowed ({U})."),
+    ("n_nar", "unc_a_hold", "Frames after which a held track takes the narrow box, first case of the hold (frames)."),
+    ("--", "unc_a_keep", "Narrow-box hold, second case: least IoU of another box with the predicted box (IoU)."),
+    ("--", "unc_a_vy0", "Narrow-box hold, second case: sets the vertical speed of the track to zero (switch)."),
+    ("--", "unc_sr_u", f"Uncertainty below which a shape reset is allowed ({U})."),
     ("--", "unc_sr_x", "Shape reset: least horizontal overlap of the box and the predicted box (share of their joint extent)."),
     ("--", "unc_sr_h", "Shape reset: ratio of the smaller to the larger height below which the heights differ (ratio)."),
     ("--", "unc_sr_reid_m2", "Shape reset: margin of its guard on the similarity of the second appearance model (cosine similarity)."),
     ("θ_rel", "unc_nb_u", f"Uncertainty below which the penalty relief is allowed ({U})."),
 ]
 P_UNCERT_2 = [
-    ("φ_mrg", "unc_fm_fit", "Least IoU of the merged box with the predicted box (IoU)."),
-    ("μ_mrg", "unc_fm_margin", "Least IoU gain of the merged box over each of its parts (IoU)."),
-    ("δ_dir", "unc_dir_dc", "Least center offset against the motion for the direction block (predicted widths)."),
+    ("--", "unc_fm_fit", "Least IoU of the merged box with the predicted box (IoU)."),
+    ("--", "unc_fm_margin", "Least IoU gain of the merged box over each of its parts (IoU)."),
+    ("--", "unc_dir_dc", "Least center offset against the motion for the direction block (predicted widths)."),
     ("--", "unc_fm_low", "Fragment merge: the second part box may be a low-confidence box (switch)."),
-    ("--", "unc_dir_le", "Direction block: limit on the front-edge error of a box behind the track minus that of a free box (predicted widths)."),
-    ("δ_y", "unc_y2_dn", "Least drop of the bottom edge below the prediction, Tracked track (predicted heights)."),
-    ("δ_y", "unc_y2_dn_lost", "Least drop of the bottom edge below the prediction, Lost track (predicted heights)."),
+    ("--", "unc_dir_le", "Direction block: limit on the front-edge error of a high box behind the track minus that of another high box, which overlaps this prediction and no other track (predicted widths)."),
+    ("--", "unc_y2_dn", "Least drop of the bottom edge below the prediction, Tracked track (predicted heights)."),
+    ("--", "unc_y2_dn_lost", "Least drop of the bottom edge below the prediction, Lost track (predicted heights)."),
     ("k_v", "unc_hid_kv", "Growth of the hidden corridor per frame (box widths per frame)."),
     ("c_hid", "unc_hid_cover", "Share of the predicted box that a box of another track must cover to mark the track hidden (area share)."),
-    ("l_hid", "unc_hid_life", "Factor on the maximum lost time of a hidden track."),
-    ("o_chk", "unc_chk_iou", "Least IoU of two matched boxes for the overlap re-check (IoU)."),
-    ("n_chk", "unc_chk_n", "Frames in a row after which two tracks exchange their boxes (frames)."),
+    ("ℓ_hid", "unc_hid_life", "Factor on the maximum lost time of a hidden track."),
+    ("--", "unc_chk_iou", "Least IoU of two matched boxes for the overlap re-check (IoU)."),
+    ("--", "unc_chk_n", "Frames in a row after which two tracks exchange their boxes (frames)."),
     ("--", "unc_chk_m", "Overlap re-check: least appearance margin of an exchange, first appearance model (cosine similarity)."),
     ("--", "unc_chk_live", "Overlap re-check: tolerance on the same margin with the present appearance memories (cosine similarity)."),
     ("--", "unc_chk_m2", "Overlap re-check: least mean margin of both appearance models (cosine similarity)."),
-    ("n_dup", "unc_dup_n", "Frames, within the window, in which a nested pair of tracks counts as a duplicate (frames)."),
-    ("N_dup", "unc_dup_win", "Length of the window of the duplicate end (frames)."),
+    ("--", "unc_dup_n", "Frames, within the window, in which a nested pair of tracks counts as a duplicate (frames)."),
+    ("--", "unc_dup_win", "Length of the window of the duplicate end (frames)."),
     ("--", "unc_dup_in", "Duplicate end: least share of the smaller box inside the larger box (area share)."),
     ("--", "unc_dup_side", "Duplicate end: largest difference of the side edges and of the bottom edges (share of the larger box)."),
     ("--", "unc_dup_hr", "Duplicate end: largest height of the smaller box (share of the height of the larger box)."),
@@ -346,16 +368,24 @@ P_EDGE = [
     ("ν_late", "edge_to_von", "Visible share at or below which the bottom-edge test acts (full widths)."),
     ("δ_dn", "edge_to_ydn", "Limit of the bottom-edge jump downward (median box heights)."),
     ("δ_up", "edge_to_yup", "Limit of the bottom-edge jump upward (median box heights)."),
-    ("ι", "edge_ij_fr", "Limit of the inner-edge test (full widths)."),
-    ("n_mem", "edge_to_gmem_n", "Number of recent boxes that the exit memory searches (boxes)."),
+    ("--", "edge_ij_fr", "Limit of the inner-edge test (full widths)."),
+    ("--", "edge_to_gmem_n", "Number of recent boxes that the exit memory searches (boxes)."),
     ("ν_end", "END_VIS", "Visible share at or below which the end rule ends a track (full widths); fixed, not searched."),
-    ("ν_hold", "edge_fh_vmax", "Visible share of the exiting track at or below which a front hold can start (full widths)."),
-    ("c_hold", "edge_fh_cov", "Share of the predicted box of the nearer track that the box must cover (area share)."),
-    ("n_hold", "edge_fh_nmax", "Maximum length of a front hold (frames)."),
-    ("n_rev", "edge_rh_nmax", "Maximum length of a reverse hold (frames)."),
+    ("--", "edge_fh_vmax", "Visible share of the exiting track at or below which a front hold can start (full widths)."),
+    ("--", "edge_fh_cov", "Share of the predicted box of the nearer track that the box must cover (area share)."),
+    ("--", "edge_fh_nmax", "Maximum length of one front hold (frames)."),
+    ("--", "edge_rh_nmax", "Maximum length of one reverse hold (frames)."),
 ]
+# The parameters of Table D.1 of the paper; the others are only in Tables S.1 to S.4.
+MAIN = {
+    "TrackTrack": ("det_thr", "w_iou", "w_cos", "w_conf", "w_angle", "penalty_p", "iou_gate", "match_thr", "reduce_step",
+                   "feat_alpha", "min_len", "max_time_lost", "tai_thr"),
+    "uncert": ("unc_w_u", "unc_kR", "unc_u_g", "unc_a_q", "unc_u_a", "unc_a_hold", "unc_nb_u", "unc_hid_cover", "unc_hid_kv",
+               "unc_hid_life", "unc_u_react", "unc_u_birth", "unc_b_max"),
+    "edge": ("edge_to_vmin", "edge_to_rup", "edge_to_von", "edge_to_ydn", "edge_to_yup", "END_VIS"),
+}
 CONSTANTS = [
-    (dul, "ALIVE", "uncert, estimator: frames for which a track of the history stays a candidate after its last output row."),
+    (dul, "ALIVE", "uncert, estimator: a track of the history is a candidate while fewer frames than this have passed since its last output row."),
     (dul, "VEL_WIN", "uncert, estimator: frames used for the speed of a track of the history."),
     (dul, "SIZE_WIN", "uncert, estimator: frames used for the size and score features."),
     (dul, "KEEP", "uncert, estimator: output rows kept for each track of the history."),
@@ -370,7 +400,7 @@ CONSTANTS = [
     (dul, "DIR_VMIN", "Direction block and uncertainty veto: least horizontal speed of a moving track (pixels per frame)."),
     (erl, "CUT_PX", "edge: distance from the left or right image border within which a box touches it (pixels)."),
     (erl, "NLONG", "edge: boxes in the record of a track."),
-    (erl, "NREF", "edge: recent boxes for the inner-edge line, the median height and each run of the exit memory."),
+    (erl, "NREF", "edge: recent boxes for the inner-edge line, the median height, the second reference of the inner-edge test and each run of the exit memory."),
     (erl, "NWU", "edge: boxes that touch no border, kept for the full width."),
     (erl, "MIN_REC", "edge: boxes that a record needs before a rule reads it."),
     (erl, "END_VIS", "edge: visible share ν_end of the end rule (full widths)."),
@@ -381,14 +411,29 @@ def value(v) -> str:
     return ("on" if v else "off") if isinstance(v, bool) else str(v) if isinstance(v, int) else f"{v:.4f}"
 
 
+def _values() -> tuple[dict, dict]:
+    """The parameters of the runs of Table 4 with and without the modifications."""
+    ours, base = (ENTRIES[f"{DETECTOR}|{REID}|{m}"]["params"] for m in ("edge-uncert-unlocked", "unlocked"))
+    return {**ours, "END_VIS": erl.END_VIS}, base
+
+
+def main_parameters() -> None:
+    ours, base = _values()
+    text = {k: (s, m) for s, k, m in (*P_BASE, *P_UNCERT, *P_UNCERT_2, *P_EDGE)}
+    show("D.1", "main parameters and their values in the runs of Table 4", ("Part", "Symbol", "Code key", "Meaning", "Ours", "Base"),
+         [(part, text[k][0], f"`{k}`", text[k][1], value(ours[k]), value(base[k]) if k in base else "--")
+          for part, keys in MAIN.items() for k in keys])
+
+
 def parameters(number: str, title: str, rows) -> None:
-    p = {**ENTRIES[f"{DETECTOR}|{REID}|edge-uncert-unlocked"]["params"], "END_VIS": erl.END_VIS}
-    show(number, f"parameters of the selected configuration, {title}", ("Symbol", "Code key", "Meaning", "Value"),
-         [(s, f"`{k}`", m, value(p[k])) for s, k, m in rows])
+    ours, base = _values()
+    both = rows is P_BASE
+    show(number, f"parameters, {title}", ("Symbol", "Code key", "Meaning", *(("Ours", "Base") if both else ("Value",))),
+         [(s, f"`{k}`", m, value(ours[k]), *((value(base[k]),) if both else ())) for s, k, m in rows])
 
 
 def constants() -> None:
-    show("D.5", "fixed constants of the two modifications", ("Code name", "Meaning", "Value"),
+    show("S.5", "fixed constants of the two modifications", ("Code name", "Meaning", "Value"),
          [(f"`{k}`", m, value(getattr(lib, k))) for lib, k, m in CONSTANTS])
 
 
@@ -440,29 +485,30 @@ def in_text() -> None:
         idf1 = t["IDTP"] / (t["IDTP"] + 0.5 * t["IDFN"] + 0.5 * t["IDFP"])
         hota = ev._HOTA_METRIC.combine_sequences({s: h for s, (_, h) in res.items()})["HOTA"].mean()
         print(f"- {name} the modifications: MOTA {100 * mota:.2f}, IDF1 {100 * idf1:.2f}, HOTA {100 * hota:.2f}")
-    print("\nIdentity errors over all eight inputs, without and with both modifications")
+    print("\nIdentity errors over all eight inputs, without and with both modifications (not in the paper)")
     for role in ROLES:
         s = [sum(entry_row(k, role)["err"] for k in ENTRIES if k.endswith(f"|{m}")) for m in ("unlocked", "edge-uncert-unlocked")]
         print(f"- {role}: {s[0]} and {s[1]}")
 
 
 TABLES = {
-    "1": dataset_statistics, "2": rules, "3": lambda: eleven_runs("3", "test"), "4": ablation_main, "5": ablation_controlled,
-    "6": fvessel, "A.1": detector_images, "A.2": detector_roles, "B.1": simulated_errors,
+    "1": dataset_statistics, "2": rules, "3": cost, "4": lambda: eleven_runs("4", "test"), "5": paired, "6": ablation_main,
+    "7": ablation_controlled, "8": fvessel, "A.1": detector_images, "A.2": detector_roles, "B.1": simulated_errors,
     "C.1": lambda: eleven_runs("C.1", "train"), "C.2": lambda: eleven_runs("C.2", "val"), "C.3": each_test_sequence,
-    "D.1": lambda: parameters("D.1", "TrackTrack", P_BASE),
-    "D.2": lambda: parameters("D.2", "uncert, rules that read the uncertainty", P_UNCERT),
-    "D.3": lambda: parameters("D.3", "uncert, rules that do not read the uncertainty", P_UNCERT_2),
-    "D.4": lambda: parameters("D.4", "edge", P_EDGE), "D.5": constants, "text": in_text,
+    "D.1": main_parameters, "text": in_text,
+    "S.1": lambda: parameters("S.1", "TrackTrack", P_BASE),
+    "S.2": lambda: parameters("S.2", "`uncert`, rules that read the uncertainty", P_UNCERT),
+    "S.3": lambda: parameters("S.3", "`uncert`, rules that do not read the uncertainty", P_UNCERT_2),
+    "S.4": lambda: parameters("S.4", "`edge`", P_EDGE), "S.5": constants,
 }
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--table", nargs="+", choices=list(TABLES), default=list(TABLES), metavar="NUMBER",
-                    help="table numbers of the paper, or text (default: all)")
+                    help="table numbers of the paper, S.1 to S.5 (docs/trackers.md), or text (default: all)")
     ap.add_argument("--workers", type=int, default=4, help="processes of the evaluation (default 4)")
     ARGS = ap.parse_args()
-    need = [t for t in ARGS.table if t in ("1", "3", "A.2", "C.1", "C.2", "C.3", "text")]
+    need = [t for t in ARGS.table if t in ("1", "4", "5", "A.2", "C.1", "C.2", "C.3", "text")]
     if need and not (ROOT / "MOTdataset").is_dir():
         ap.error(f"{', '.join(need)}: MOTdataset/ is missing (docs/data.md). Without it: --table "
                  + " ".join(t for t in TABLES if t not in need))

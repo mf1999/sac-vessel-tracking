@@ -1,6 +1,6 @@
 # FVessel
 
-The eleven runs of the main comparison on the public dataset FVessel V1.0 (Table 6 of the paper): 26 videos of shore cameras on an inland waterway, with one labelled frame per second. Every tracker runs with the parameters tuned on Saint Anthony's Channel MOT. Nothing is tuned, fitted or selected on FVessel.
+The eleven runs of the main comparison on the public dataset FVessel V1.0 (Table 8 of the paper): 26 videos of shore cameras on an inland waterway, with one labelled frame per second. Every tracker runs with the parameters tuned on Saint Anthony's Channel MOT. Nothing is tuned, fitted or selected on FVessel.
 
 - Source: <https://github.com/gy65896/FVessel>, <https://huggingface.co/datasets/gy65896/FVessel> (`FVessel_V1.0.zip`)
 - Reference: Y. Guo, R. W. Liu, J. Qu, Y. Lu, F. Zhu, Y. Lv, "Asynchronous Trajectory Matching-Based Multimodal Maritime Data Fusion for Vessel Traffic Surveillance in Inland Waterways", IEEE Transactions on Intelligent Transportation Systems, 2023, doi:10.1109/TITS.2023.3285415
@@ -24,7 +24,7 @@ This folder holds no frame, video or label of FVessel. Get them from the source.
 
 ## Reproduce
 
-`python scripts/analysis/paper_tables.py --table 6` prints the table from `metrics.json`. To run the trackers again, unzip FVessel and convert it:
+`python scripts/analysis/paper_tables.py --table 8` prints the table from `metrics.json`. To run the trackers again, unzip FVessel and convert it:
 
 ```bash
 D=local_data/fvessel/data

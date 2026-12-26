@@ -29,7 +29,7 @@ The searches minimize
 
     J = E + 0.02 (max(0, dFN) + max(0, dFP)) + 0.001 (dFN + dFP)
 
-where E is the number of identity errors, and dFN and dFP are the FN and FP minus those of the start configuration of the search, all with the occlusion-aware evaluation. One identity error weighs about as much as 50 added box errors. The code is `evaluate.j_objective`. The first step of the search of a BoxMOT tracker minimizes IDSW + 0.1 max(0, dFN) with the standard evaluation.
+(Eq. 6 of the paper), where E is the number of identity errors, and dFN and dFP are the FN and FP minus those of the start configuration of the search, all with the occlusion-aware evaluation. One identity error weighs about as much as 50 added box errors. The code is `evaluate.j_objective`. The first step of the search of a BoxMOT tracker minimizes IDSW + 0.1 max(0, dFN) with the standard evaluation.
 
 ## Split
 
@@ -38,5 +38,5 @@ where E is the number of identity errors, and dFN and dFP are the FN and FP minu
 - The searches use the train sequences only.
 - Val selects the configuration of each search. Neither step uses a test sequence.
 - `select_unlocked.py` evaluates the selected configuration on test after the selection.
-- The searches of TrackTrack start from configurations developed during earlier tuning rounds on the same footage.
+- The start configurations of TrackTrack come from earlier tuning rounds on the same footage, with other splits, in which six of the present test sequences had the train or val role.
 - All sequences that are cut from one source clip have the same role.

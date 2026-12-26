@@ -11,7 +11,7 @@ pair counts only when it passes the IoU gate, because the gate rejects every oth
     python scripts/analysis/rule_counts.py [--workers 4]
     python scripts/analysis/rule_counts.py --without [--workers 4]
 
-``--without`` prints the numbers of the appendix on single parts of ``uncert``: the identity errors on train, val and
+``--without`` prints the numbers of Appendix D.4 on single parts of ``uncert``: the identity errors on train, val and
 test of the selected configuration without the uncertainty veto, without the overlap re-check, and without the second
 appearance model, and the number of sequences whose tracks change.
 
@@ -50,20 +50,20 @@ DETECTOR, REAL, MODS = "RFDETRLargeVesselMega", tu.REAL_REID, "edge-uncert-unloc
 ROWS = [
     ("uncert", "Uncertainty cost", "every pair"),
     ("uncert", "Uncertainty veto", "frame with a veto"),
-    ("uncert", "Uncertain Kalman update", "every matched box"),
+    ("uncert", "Kalman update", "every matched box"),
     ("uncert", "Appearance freeze", "every matched box"),
-    ("uncert", "Lost-track block", "blocked pair"),
-    ("uncert", "Start block", "refused start"),
     ("uncert", "Narrow-box hold", "held track-frame"),
     ("uncert", "Shape reset", "reset"),
-    ("uncert", "Penalty relief", "relieved pair"),
     ("uncert", "Fragment merge", "merge"),
+    ("uncert", "Lost-track block", "blocked pair"),
+    ("uncert", "Start block", "refused start"),
     ("uncert", "Direction block", "blocked pair"),
     ("uncert", "Bottom-edge block", "blocked pair"),
+    ("uncert", "Penalty relief", "relieved pair"),
     ("uncert", "Hidden corridor", "opened pair"),
+    ("uncert", "Lost-track output", "every Lost-track row"),
     ("uncert", "Overlap re-check", "exchange"),
     ("uncert", "Duplicate end", "ended track"),
-    ("uncert", "Lost-track output", "every Lost-track row"),
     ("edge", "Take-over guard", "blocked pair"),
     ("edge", "Inner-edge test", "blocked pair"),
     ("edge", "Exit memory", "blocked pair"),

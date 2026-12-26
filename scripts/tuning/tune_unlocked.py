@@ -82,7 +82,7 @@ Options
 
     group   names
     base    the 16 keys of tt
-    core    uncertainty cost, uncertain Kalman update, appearance freeze, narrow-box hold, Lost-track block, start block
+    core    uncertainty cost, Kalman update with u, appearance freeze, narrow-box hold, Lost-track block, start block
     life    state reset at a loss, Lost-track output, exit end, hidden corridor, duplicate end
     match   shape reset, direction block, penalty relief, bottom-edge block, fragment merge, overlap re-check, uncertainty
             veto

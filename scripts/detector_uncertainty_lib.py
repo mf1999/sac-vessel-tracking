@@ -3,7 +3,8 @@ detector_uncertainty_lib.py
 ---------------------------
 The ``uncert`` modification of TrackTrack: an online estimate of the uncertainty of each detection, and the rules that
 use it. The module holds each rule as a function, and ``tracktrack_lib.UncertTracker`` calls the functions at its hook
-points. The names of the rules are those of the paper (Section 4 and the appendix on the parameters).
+points. The names of the rules are those of the paper (Table 2); docs/trackers.md gives the full
+form of each rule and its values.
 
 The uncertainty
 ~~~~~~~~~~~~~~~
@@ -22,7 +23,7 @@ that wrote it. The fit uses such a replay. A row that the tracker makes itself, 
 The history assigns an output row to the detection with the highest IoU, when that IoU is at least ``MATCH_IOU``.
 
 Features (``FEATURES``). The *candidate* of a detection is the track whose predicted box has the highest IoU with it. A
-track is a candidate for ``ALIVE`` frames after its last output row. Its predicted box is the last output box, moved with
+track is a candidate while fewer than ``ALIVE`` frames have passed since its last output row. Its predicted box is the last output box, moved with
 the mean center velocity of the last ``VEL_WIN`` frames.
 * Neighborhood: IoU with the candidate; IoU and horizontal gap to the nearest other track and to the nearest other
   detection; the share of the box inside another detection, and of another detection inside the box; the vertical order
@@ -50,7 +51,7 @@ stage, which matches the Tracked and the Lost tracks. High and low boxes are the
 * Uncertainty veto, ``wu_le`` (inf), ``wu_veto``: the match also runs without the term ``w_u`` u. When a moving Tracked
   track gets another box, and the leading edge of the box with the term is worse than that of the box without it by more
   than ``wu_le`` (share of the predicted width), the frame uses the match without the term.
-* Uncertain Kalman update, ``kR`` (0): the measurement variance is multiplied by 1 + ``kR`` u.
+* Kalman update, ``kR`` (0): the measurement variance is multiplied by 1 + ``kR`` u.
 * Appearance freeze, ``gal_enable`` (False), ``u_g``: the update weight of the track appearance uses 1 - u in place of the
   score, and a box with u > ``u_g`` does not change the appearance.
 * Lost-track block, ``u_react`` (1): a Lost track cannot match a box with u > ``u_react``.

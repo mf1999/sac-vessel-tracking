@@ -7,11 +7,11 @@ What each step needs: **D** the dataset in `MOTdataset/` ([`data.md`](data.md)),
 ## 1. Tables from the committed track files (D)
 
 ```bash
-python scripts/analysis/paper_tables.py --workers 8          # all tables except Table 2
-python scripts/analysis/paper_tables.py --table 3 C.3        # single tables
+python scripts/analysis/paper_tables.py --workers 8          # all tables except Tables 2 and 3
+python scripts/analysis/paper_tables.py --table 4 C.3        # single tables
 ```
 
-The output is in [`paper_tables.md`](paper_tables.md).
+The output is in [`paper_tables.md`](paper_tables.md), and that of Tables S.1 to S.5 in [`trackers.md`](trackers.md). `python scripts/analysis/time_per_frame.py` (D, M, G) measures the times of Table 3.
 
 ## 2. Boxes and embeddings (D, M, G)
 
@@ -29,7 +29,7 @@ python scripts/reid/precompute_detection_embeddings.py --detector RFDETRLargeVes
 
 ## 3. Trackers on RF-DETR boxes (D, M)
 
-The two TrackTrack rows of Table 3. The script writes to `local_data/rerun/` and compares each file with the committed one:
+The two TrackTrack rows of Table 4. The script writes to `local_data/rerun/` and compares each file with the committed one:
 
 ```bash
 python scripts/tracking/run_tracktrack.py --workers 4
@@ -49,7 +49,7 @@ for f in local_data/rerun/*/tracks/*.txt; do cmp "$f" "results/${f#local_data/re
 
 No output of `cmp` means that all files are identical.
 
-How often each rule of the modifications acts (Table 2), and the configuration without single parts (Appendix D):
+How often each rule of the modifications acts (Table 2), and the configuration without single parts (Appendix D.4):
 
 ```bash
 python scripts/analysis/rule_counts.py --workers 8
@@ -84,7 +84,7 @@ The script compares the tracks on GT boxes with the hashes in `results/optuna/tr
 
 ## 5. FVessel
 
-[`results/fvessel/README.md`](../results/fvessel/README.md) gives the commands of Table 6.
+[`results/fvessel/README.md`](../results/fvessel/README.md) gives the commands of Table 8.
 
 ## 6. Checks
 

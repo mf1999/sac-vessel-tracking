@@ -13,7 +13,7 @@ A static camera looks at Saint Anthony's Channel near Šibenik, Croatia. Vessels
 
 ## Results
 
-Identity errors (ID switches + ID reuse) on 47 train, 19 val and 23 test sequences, and all metrics on test. All trackers get the same RF-DETR boxes, and those that use appearance get the same embeddings. Each tracker is tuned on train and selected on val, so the train and val columns are not independent results. This is Table 3 of the paper; the other tables are in [`docs/paper_tables.md`](docs/paper_tables.md).
+Identity errors (ID switches + ID reuse) on 47 train, 19 val and 23 test sequences, and all metrics on test. All trackers get the same RF-DETR boxes, and those that use appearance get the same embeddings. Each tracker is tuned on train and selected on val, so the train and val columns are not independent results. This is Table 4 of the paper; the other tables are in [`docs/paper_tables.md`](docs/paper_tables.md).
 
 | Tracker | ReID | Identity errors, train | Identity errors, val | IDSW | ID reuse | Identity errors | FN | FP | HOTA | MOTA | IDF1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -38,11 +38,11 @@ The difference between the last two rows on test is two identity errors, and it 
 | You have | You can |
 |---|---|
 | this repository | read every table ([`docs/paper_tables.md`](docs/paper_tables.md)), the RF-DETR boxes, the tracks on these boxes, the search logs and the selected parameters |
-| + the dataset | compute Tables 1, 3, A.2 and C.1 to C.3 from the track files; run ByteTrack, OC-SORT and SFSORT again |
+| + the dataset | compute Tables 1, 4, 5, A.2 and C.1 to C.3 from the track files; run ByteTrack, OC-SORT and SFSORT again |
 | + the two ReID models | compute Table 2; run every tracker and every search again, also on the ground-truth (GT) boxes |
 | + the detector | make the RF-DETR boxes again |
 
-**Ground truth (GT).** The GT boxes are part of the dataset on Zenodo (`gt/gt.txt` of each sequence). The runs on GT boxes (Table B.1 and two of the three inputs of Table 5) use boxes and tracks made from them. This repository has their metrics and the hashes of their track files, and [`docs/reproduce.md`](docs/reproduce.md#4-inputs-with-gt-boxes-d-m) gives the commands that make the files.
+**Ground truth (GT).** The GT boxes are part of the dataset on Zenodo (`gt/gt.txt` of each sequence). The runs on GT boxes (Table B.1 and two of the three inputs of Table 7) use boxes and tracks made from them. This repository has their metrics and the hashes of their track files, and [`docs/reproduce.md`](docs/reproduce.md#4-inputs-with-gt-boxes-d-m) gives the commands that make the files.
 
 **Dataset.** *Saint Anthony's Channel MOT* v2.0, CC BY-NC 4.0, is open on Zenodo as two records: train and val ([10.5281/zenodo.25518926](https://doi.org/10.5281/zenodo.25518926)) and test ([10.5281/zenodo.25518804](https://doi.org/10.5281/zenodo.25518804)). Example clips: <https://mf1999.github.io/sac-datasets/mot/>. The appearance models are trained on *Saint Anthony's Channel ReID* ([10.5281/zenodo.24979736](https://doi.org/10.5281/zenodo.24979736)), which the code here does not need. Unzip the three MOT archives in the root of this repository, so that the sequences are in `MOTdataset/` ([`docs/data.md`](docs/data.md)).
 
@@ -75,16 +75,17 @@ Run each command from the root of the repository. [`docs/paper_tables.md`](docs/
 
 | Table or number of the paper | Command | Needs |
 |---|---|---|
-| all tables except Table 2 | `python scripts/analysis/paper_tables.py` | dataset |
-| 4, 5, 6, A.1, B.1, D.1 to D.5 | `python scripts/analysis/paper_tables.py --table 4 5 6 A.1 B.1 D.1 D.2 D.3 D.4 D.5` | this repository |
-| 1, 3, A.2, C.1, C.2, C.3 | `python scripts/analysis/paper_tables.py --table 1 3 A.2 C.1 C.2 C.3` | dataset |
+| all tables except Tables 2 and 3 | `python scripts/analysis/paper_tables.py` | dataset |
+| 6, 7, 8, A.1, B.1, D.1 | `python scripts/analysis/paper_tables.py --table 6 7 8 A.1 B.1 D.1` | this repository |
+| 1, 4, 5, A.2, C.1, C.2, C.3 | `python scripts/analysis/paper_tables.py --table 1 4 5 A.2 C.1 C.2 C.3` | dataset |
 | 2 (how often each rule acts) | `python scripts/analysis/rule_counts.py` | dataset, ReID models |
+| 3 (time per frame; the parameters and GFLOPs have no script) | `python scripts/analysis/time_per_frame.py` | dataset, all models, GPU |
 | numbers in the text: other evaluation settings, sign tests, association precision, pooled metrics | `python scripts/analysis/paper_tables.py --table text` | dataset |
-| Appendix D: without the uncertainty veto, the overlap re-check or the second appearance model | `python scripts/analysis/rule_counts.py --without` | dataset, ReID models |
-| Section 5.1: time per frame | `python scripts/analysis/time_per_frame.py` | dataset, all models, GPU |
-| Appendix D: the eleven candidates of the estimator | [`results/uncert/models/estimator_reid_report.md`](results/uncert/models/estimator_reid_report.md) | this repository |
+| Appendix D.4: without the uncertainty veto, the overlap re-check or the second appearance model | `python scripts/analysis/rule_counts.py --without` | dataset, ReID models |
+| Appendix D.3: the eleven candidates of the estimator | [`results/uncert/models/estimator_reid_report.md`](results/uncert/models/estimator_reid_report.md) | this repository |
+| not in the paper: all parameters and fixed constants (Tables S.1 to S.5 of [`docs/trackers.md`](docs/trackers.md#rules-of-the-modifications)) | `python scripts/analysis/paper_tables.py --table S.1 S.2 S.3 S.4 S.5` | this repository |
 
-The times depend on the computer. Those of the paper are from an NVIDIA RTX 4070 Ti SUPER and an AMD Ryzen 9 7900. The docstring of `time_per_frame.py` gives the memory allocator setting of Section 5.1.
+The times depend on the computer. Those of the paper are from an NVIDIA RTX 4070 Ti SUPER and an AMD Ryzen 9 7900. The docstring of `time_per_frame.py` explains the effect of the memory allocator.
 
 `paper_tables.py` reads the committed track files and the stored metrics. To run the trackers and compare the new track files with the committed ones byte by byte:
 
@@ -117,8 +118,8 @@ for f in local_data/rerun/*/tracks/bytetrack__*.txt; do cmp "$f" "results/${f#lo
 
 - The detector saw frames of this dataset: all frames of 6 test and 8 val sequences are in its training data, and all frames of 4 test sequences and 1 val sequence in its validation data (Table A.2). The counts on these sequences may be optimistic, for every tracker alike.
 - Six train sequences share vessels with the training or validation data of the ReID models. No val or test sequence does.
-- The searches use the 47 train sequences, and val selects the configuration; neither step uses a test sequence. The searches of TrackTrack start from configurations developed during earlier tuning rounds on the same footage.
-- All annotated data come from one camera. FVessel (Table 6) is the only test on another waterway.
+- The searches use the 47 train sequences, and val selects the configuration; neither step uses a test sequence. The start configurations of TrackTrack come from earlier tuning rounds on the same footage, with other splits, in which six of the present test sequences had the train or val role.
+- All annotated data come from one camera. FVessel (Table 8) is the only test on another waterway.
 
 ## Citation
 

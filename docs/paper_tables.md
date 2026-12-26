@@ -1,6 +1,8 @@
 # Tables of the paper
 
-Every table has the number that it has in the paper. `python scripts/analysis/paper_tables.py` prints this page from the files of this repository and the dataset. `python scripts/analysis/rule_counts.py` prints Table 2, and with `--without` the last section. The best value of a column is bold.
+Every table has the number that it has in the paper. `python scripts/analysis/paper_tables.py` prints this page from the files of this repository and the dataset, without the content of Tables 2 and 3. `python scripts/analysis/rule_counts.py` prints Table 2, and with `--without` the last section. The best value of a column is bold.
+
+Tables S.1 to S.5 (all parameters and the fixed constants) are not in the paper. `paper_tables.py` prints them too, and they are in [`trackers.md`](trackers.md#rules-of-the-modifications).
 
 ## Table 1: statistics of the dataset
 
@@ -19,26 +21,28 @@ Every table has the number that it has in the paper. `python scripts/analysis/pa
 
 ## Table 2: the rules of the two modifications
 
+The counts of the table. The paper also says what each rule does, and [`trackers.md`](trackers.md) gives the full form of each rule.
+
 47 train sequences
 
 | Rule | One act is | Acts | Sequences |
 |---|---|---:|---:|
 | Uncertainty cost (`uncert`) | every pair | -- | -- |
 | Uncertainty veto (`uncert`) | frame with a veto | 0 | 0 |
-| Uncertain Kalman update (`uncert`) | every matched box | -- | -- |
+| Kalman update (`uncert`) | every matched box | -- | -- |
 | Appearance freeze (`uncert`) | every matched box | -- | -- |
-| Lost-track block (`uncert`) | blocked pair | 95 | 22 |
-| Start block (`uncert`) | refused start | 15 | 1 |
 | Narrow-box hold (`uncert`) | held track-frame | 197 | 37 |
 | Shape reset (`uncert`) | reset | 107 | 32 |
-| Penalty relief (`uncert`) | relieved pair | 879 | 36 |
 | Fragment merge (`uncert`) | merge | 5 | 2 |
+| Lost-track block (`uncert`) | blocked pair | 95 | 22 |
+| Start block (`uncert`) | refused start | 15 | 1 |
 | Direction block (`uncert`) | blocked pair | 2165 | 46 |
 | Bottom-edge block (`uncert`) | blocked pair | 218 | 6 |
+| Penalty relief (`uncert`) | relieved pair | 879 | 36 |
 | Hidden corridor (`uncert`) | opened pair | 10 | 5 |
+| Lost-track output (`uncert`) | every Lost-track row | -- | -- |
 | Overlap re-check (`uncert`) | exchange | 0 | 0 |
 | Duplicate end (`uncert`) | ended track | 1 | 1 |
-| Lost-track output (`uncert`) | every Lost-track row | -- | -- |
 | Take-over guard (`edge`) | blocked pair | 624 | 21 |
 | Inner-edge test (`edge`) | blocked pair | 138 | 8 |
 | Exit memory (`edge`) | blocked pair | 86 | 3 |
@@ -46,7 +50,21 @@ Every table has the number that it has in the paper. `python scripts/analysis/pa
 | Front hold (`edge`) | start | 1 | 1 |
 | Reverse hold (`edge`) | start | 6 | 3 |
 
-## Table 3: the eleven runs, test
+## Table 3: computational cost per frame
+
+| Part | Input | Params (M) | GFLOPs | Time (ms) |
+|---|---|---:|---:|---:|
+| RF-DETR Large | 896 x 896 | 31 | 231 | 32.7 |
+| CLIP-ReID | 384 x 192 | 86 | 105 | 5.7 |
+| D2InterNet | 256 x 256 | 86 | 93 | 5.3 |
+| Tracker | -- | -- | -- | 0.3 |
+| Tracker (ours) | -- | -- | -- | 1.2 |
+| Total | | 117 | 336 | 38.7 |
+| Total (ours) | | 203 | 429 | 44.9 |
+
+`python scripts/analysis/time_per_frame.py` measures the times; those of the paper are from an NVIDIA RTX 4070 Ti SUPER and an AMD Ryzen 9 7900. No script of this repository computes the parameters and the GFLOPs.
+
+## Table 4: the eleven runs, test
 
 | Tracker | ReID | Identity errors, train | Identity errors, val | IDSW | ID reuse | Identity errors | FN | FP | HOTA | MOTA | IDF1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -62,7 +80,15 @@ Every table has the number that it has in the paper. `python scripts/analysis/pa
 | TrackTrack | yes | 28 | 15 | 5 | **1** | 6 | 994 | 524 | 87.21 | **94.44** | 93.58 |
 | TrackTrack + uncert + edge (ours) | yes | **11** | **7** | **3** | **1** | **4** | 973 | 547 | **87.75** | 94.17 | 94.40 |
 
-## Table 4: each modification alone on the main input
+## Table 5: TrackTrack without and with both modifications, sequence by sequence
+
+| Role | Fewer identity errors | More | Same | Association precision, without | With |
+|---|---:|---:|---:|---:|---:|
+| Train | 10 | 1 | 36 | 90.9 | 94.1 |
+| Val | 6 | 1 | 12 | 90.6 | 93.8 |
+| Test | 2 | 1 | 20 | 92.1 | 93.8 |
+
+## Table 6: each modification alone on the main input
 
 | Role | Run | IDSW | ID reuse | Identity errors | FN | FP | HOTA | MOTA | IDF1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -79,7 +105,7 @@ Every table has the number that it has in the paper. `python scripts/analysis/pa
 | Test | TrackTrack + edge | 6 | **0** | 6 | 1101 | **517** | 86.85 | 94.04 | 93.88 |
 | Test | TrackTrack + uncert + edge (ours) | **3** | 1 | **4** | **973** | 547 | **87.75** | 94.17 | **94.40** |
 
-## Table 5: each modification alone on the three controlled inputs
+## Table 7: each modification alone on the three controlled inputs
 
 | Boxes | ReID | Run | IDSW + ID reuse, train | FN, train | FP, train | IDSW + ID reuse, val | FN, val | FP, val | IDSW + ID reuse, test | FN, test | FP, test | Row |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -96,7 +122,7 @@ Every table has the number that it has in the paper. `python scripts/analysis/pa
 | GT | oracle | TrackTrack + edge | 6 + 0 | 173 | **0** | 3 + 0 | 69 | **0** | 3 + 0 | 77 | **0** | trial 464 of 1445 |
 | GT | oracle | TrackTrack + uncert + edge (ours) | 3 + 0 | 170 | **0** | **2 + 0** | **68** | **0** | **1 + 0** | **74** | **0** |  |
 
-## Table 6: the eleven runs on the 26 videos of FVessel
+## Table 8: the eleven runs on the 26 videos of FVessel
 
 | Tracker | ReID | IDSW | ID reuse | Identity errors | FN | FP | HOTA | MOTA | IDF1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -218,116 +244,42 @@ Every table has the number that it has in the paper. `python scripts/analysis/pa
 | vid3_0010 | 627 | 2 | 0 + 0 | 0 + 0 |
 | All | 24,770 | 73 | 5 + 1 | 3 + 1 |
 
-## Table D.1: parameters of the selected configuration, TrackTrack
+## Table D.1: main parameters and their values in the runs of Table 4
 
-| Symbol | Code key | Meaning | Value |
-|---|---|---|---:|
-| τ_d | `det_thr` | Score above which a box is a high-confidence box (score). | 0.6625 |
-| w_IoU | `w_iou` | Weight of the overlap distance in the cost. | 0.2154 |
-| w_cos | `w_cos` | Weight of the appearance distance in the cost. | 0.7846 |
-| w_conf | `w_conf` | Weight of the score-trend distance in the cost. | 0.0818 |
-| w_ang | `w_angle` | Weight of the direction-of-motion distance in the cost. | 0.2269 |
-| τ_p | `penalty_p` | Cost added for a low-confidence box (cost units). | 0.4996 |
-| τ_g | `iou_gate` | A pair whose IoU with the predicted box is at or below this has cost 1 (IoU). | 0.0309 |
-| τ_m | `match_thr` | Match limit of the first round (cost units). | 0.9256 |
-| r | `reduce_step` | Decrease of the match limit after each round (cost units). | 0.1855 |
-| α | `feat_alpha` | Base rate of the appearance memory. | 0.5574 |
-| n_min | `min_len` | Number of boxes after which a New track becomes Tracked (boxes). | 3 |
-| n_lost | `max_time_lost` | Frames for which a Lost track is kept before it ends (frames). | 83 |
-| τ_n | `tai_thr` | Overlap limit of the track start (IoU). | 0.7419 |
-| -- | `init_thr` | Score above which a box can start a track; below τ_d, so it excludes no box here (score). | 0.4370 |
-| -- | `delta_t` | Look-back of the direction of motion (frames). | 4 |
-| -- | `kf_std_pos` | Noise factor of the Kalman filter for position and size (share of the box size). | 0.2682 |
-| -- | `kf_std_vel` | Noise factor of the Kalman filter for the speeds (share of the box size per frame). | 0.0016 |
-
-## Table D.2: parameters of the selected configuration, uncert, rules that read the uncertainty
-
-| Symbol | Code key | Meaning | Value |
-|---|---|---|---|
-| λ_u | `unc_w_u` | Weight of the uncertainty in the cost. | 0.2241 |
-| ε_veto | `unc_wu_le` | Margin of the uncertainty veto (predicted widths). | 0.1100 |
-| κ | `unc_kR` | Gain of the uncertain Kalman update. | 12.0299 |
-| θ_mem | `unc_u_g` | Uncertainty above which the appearance memory stays unchanged (uncertainty in [0, 1]). | 0.2694 |
-| θ_lost | `unc_u_react` | Uncertainty above which a Lost track cannot take the box (uncertainty in [0, 1]). | 0.8418 |
-| θ_start | `unc_u_birth` | Uncertainty above which a box inside a track starts no track (uncertainty in [0, 1]). | 0.6259 |
-| θ_nar | `unc_u_a` | Uncertainty above which a narrow box is refused (uncertainty in [0, 1]). | 0.2665 |
-| q_nar | `unc_a_q` | A box is narrow when its width is below this share of the predicted width (share). | 0.8730 |
-| n_nar | `unc_a_hold` | Frames after which a held track takes the narrow box (frames). | 5 |
-| -- | `unc_a_keep` | Least IoU of another box with the predicted box that keeps a narrow-box hold running (IoU). | 0.4188 |
-| -- | `unc_a_vy0` | A kept narrow-box hold sets the vertical speed of the track to zero (switch). | on |
-| θ_shape | `unc_sr_u` | Uncertainty below which a shape reset is allowed (uncertainty in [0, 1]). | 0.3642 |
-| -- | `unc_sr_x` | Shape reset: least horizontal overlap of the box and the predicted box (share of their joint extent). | 0.6787 |
-| -- | `unc_sr_h` | Shape reset: ratio of the smaller to the larger height below which the heights differ (ratio). | 0.5215 |
-| -- | `unc_sr_reid_m2` | Shape reset: margin of its guard on the similarity of the second appearance model (cosine similarity). | 0.2800 |
-| θ_rel | `unc_nb_u` | Uncertainty below which the penalty relief is allowed (uncertainty in [0, 1]). | 0.5484 |
-
-## Table D.3: parameters of the selected configuration, uncert, rules that do not read the uncertainty
-
-| Symbol | Code key | Meaning | Value |
-|---|---|---|---|
-| φ_mrg | `unc_fm_fit` | Least IoU of the merged box with the predicted box (IoU). | 0.9168 |
-| μ_mrg | `unc_fm_margin` | Least IoU gain of the merged box over each of its parts (IoU). | 0.2500 |
-| δ_dir | `unc_dir_dc` | Least center offset against the motion for the direction block (predicted widths). | 0.0503 |
-| -- | `unc_fm_low` | Fragment merge: the second part box may be a low-confidence box (switch). | on |
-| -- | `unc_dir_le` | Direction block: limit on the front-edge error of a box behind the track minus that of a free box (predicted widths). | -0.1354 |
-| δ_y | `unc_y2_dn` | Least drop of the bottom edge below the prediction, Tracked track (predicted heights). | 0.5500 |
-| δ_y | `unc_y2_dn_lost` | Least drop of the bottom edge below the prediction, Lost track (predicted heights). | 0.5500 |
-| k_v | `unc_hid_kv` | Growth of the hidden corridor per frame (box widths per frame). | 0.0383 |
-| c_hid | `unc_hid_cover` | Share of the predicted box that a box of another track must cover to mark the track hidden (area share). | 0.2749 |
-| l_hid | `unc_hid_life` | Factor on the maximum lost time of a hidden track. | 2.8580 |
-| o_chk | `unc_chk_iou` | Least IoU of two matched boxes for the overlap re-check (IoU). | 0.3000 |
-| n_chk | `unc_chk_n` | Frames in a row after which two tracks exchange their boxes (frames). | 5 |
-| -- | `unc_chk_m` | Overlap re-check: least appearance margin of an exchange, first appearance model (cosine similarity). | 0.0120 |
-| -- | `unc_chk_live` | Overlap re-check: tolerance on the same margin with the present appearance memories (cosine similarity). | 0.0200 |
-| -- | `unc_chk_m2` | Overlap re-check: least mean margin of both appearance models (cosine similarity). | 0.2000 |
-| n_dup | `unc_dup_n` | Frames, within the window, in which a nested pair of tracks counts as a duplicate (frames). | 18 |
-| N_dup | `unc_dup_win` | Length of the window of the duplicate end (frames). | 231 |
-| -- | `unc_dup_in` | Duplicate end: least share of the smaller box inside the larger box (area share). | 0.5102 |
-| -- | `unc_dup_side` | Duplicate end: largest difference of the side edges and of the bottom edges (share of the larger box). | 0.1446 |
-| -- | `unc_dup_hr` | Duplicate end: largest height of the smaller box (share of the height of the larger box). | 0.8593 |
-| -- | `unc_dup_edge` | Duplicate end: least distance of both boxes from the left and right image border (share of the image width). | 0.0387 |
-| n_out | `unc_b_max` | Frames for which a Lost track writes its predicted box (frames). | 2 |
-
-## Table D.4: parameters of the selected configuration, edge
-
-| Symbol | Code key | Meaning | Value |
-|---|---|---|---:|
-| v_min | `edge_to_vmin` | Least exit speed of an exiting track (pixels per frame). | 1.5000 |
-| ρ_max | `edge_to_rup` | Height-ratio limit of the guard (ratio to the 90th-percentile box height). | 1.6200 |
-| ν_late | `edge_to_von` | Visible share at or below which the bottom-edge test acts (full widths). | 0.3000 |
-| δ_dn | `edge_to_ydn` | Limit of the bottom-edge jump downward (median box heights). | 0.1000 |
-| δ_up | `edge_to_yup` | Limit of the bottom-edge jump upward (median box heights). | 0.1100 |
-| ι | `edge_ij_fr` | Limit of the inner-edge test (full widths). | 0.2000 |
-| n_mem | `edge_to_gmem_n` | Number of recent boxes that the exit memory searches (boxes). | 22 |
-| ν_end | `END_VIS` | Visible share at or below which the end rule ends a track (full widths); fixed, not searched. | 0.3000 |
-| ν_hold | `edge_fh_vmax` | Visible share of the exiting track at or below which a front hold can start (full widths). | 0.3000 |
-| c_hold | `edge_fh_cov` | Share of the predicted box of the nearer track that the box must cover (area share). | 0.9000 |
-| n_hold | `edge_fh_nmax` | Maximum length of a front hold (frames). | 60 |
-| n_rev | `edge_rh_nmax` | Maximum length of a reverse hold (frames). | 2 |
-
-## Table D.5: fixed constants of the two modifications
-
-| Code name | Meaning | Value |
-|---|---|---:|
-| `ALIVE` | uncert, estimator: frames for which a track of the history stays a candidate after its last output row. | 100 |
-| `VEL_WIN` | uncert, estimator: frames used for the speed of a track of the history. | 10 |
-| `SIZE_WIN` | uncert, estimator: frames used for the size and score features. | 50 |
-| `KEEP` | uncert, estimator: output rows kept for each track of the history. | 100 |
-| `MATCH_IOU` | uncert, estimator: least IoU at which an output row is assigned to a box of its frame. | 0.5000 |
-| `GALLERY_ALPHA` | uncert, estimator: rate of the appearance that the history keeps for each track. | 0.9000 |
-| `BIRTH_INSIDE` | Start block: least share of the box that lies inside the box of a track. | 0.8000 |
-| `SR_BOTTOM` | Shape reset: largest difference of the bottom edges (share of the smaller height). | 0.1500 |
-| `HID_ROWS` | Hidden corridor: least vertical overlap of the box and the predicted box (share of the smaller height). | 0.5000 |
-| `HID_BASE` | Hidden corridor: half-width at the loss (share of the width of the last box). | 0.5000 |
-| `FM_ROWS` | Fragment merge: least vertical overlap of the two part boxes (share of the smaller height). | 0.7000 |
-| `FM_GAP` | Fragment merge: largest horizontal gap of the two part boxes (share of the width of the union box). | 0.1000 |
-| `DIR_VMIN` | Direction block and uncertainty veto: least horizontal speed of a moving track (pixels per frame). | 0.5000 |
-| `CUT_PX` | edge: distance from the left or right image border within which a box touches it (pixels). | 2.0000 |
-| `NLONG` | edge: boxes in the record of a track. | 30 |
-| `NREF` | edge: recent boxes for the inner-edge line, the median height and each run of the exit memory. | 10 |
-| `NWU` | edge: boxes that touch no border, kept for the full width. | 50 |
-| `MIN_REC` | edge: boxes that a record needs before a rule reads it. | 3 |
-| `END_VIS` | edge: visible share ν_end of the end rule (full widths). | 0.3000 |
+| Part | Symbol | Code key | Meaning | Ours | Base |
+|---|---|---|---|---:|---|
+| TrackTrack | τ_d | `det_thr` | Score above which a box is a high-confidence box (score). | 0.6625 | 0.6381 |
+| TrackTrack | -- | `w_iou` | Weight of the overlap distance in the cost. | 0.2154 | 0.2629 |
+| TrackTrack | -- | `w_cos` | Weight of the appearance distance in the cost. | 0.7846 | 0.7371 |
+| TrackTrack | -- | `w_conf` | Weight of the score-trend distance in the cost. | 0.0818 | 0.2666 |
+| TrackTrack | -- | `w_angle` | Weight of the direction-of-motion distance in the cost. | 0.2269 | 0.3865 |
+| TrackTrack | τ_p | `penalty_p` | Cost added for a low-confidence box (cost units). | 0.4996 | 0.5995 |
+| TrackTrack | τ_g | `iou_gate` | A pair whose IoU with the predicted box is at or below this has cost 1 (IoU). | 0.0309 | 0.0301 |
+| TrackTrack | τ_m | `match_thr` | Match limit of the first round (cost units). | 0.9256 | 0.9324 |
+| TrackTrack | -- | `reduce_step` | Decrease of the match limit after each round (cost units). | 0.1855 | 0.0495 |
+| TrackTrack | α | `feat_alpha` | Base rate of the appearance memory. | 0.5574 | 0.9556 |
+| TrackTrack | n_min | `min_len` | Number of boxes after which a New track becomes Tracked (boxes). | 3 | 2 |
+| TrackTrack | n_lost | `max_time_lost` | Frames for which a Lost track is kept before it ends (frames). | 83 | 149 |
+| TrackTrack | -- | `tai_thr` | Overlap limit of the track start (IoU). | 0.7419 | 0.3059 |
+| uncert | λ_u | `unc_w_u` | Weight of the uncertainty in the cost. | 0.2241 | -- |
+| uncert | κ | `unc_kR` | Gain of the uncertainty in the Kalman update. | 12.0299 | -- |
+| uncert | θ_mem | `unc_u_g` | Uncertainty above which the appearance memory stays unchanged (uncertainty in [0, 1]). | 0.2694 | -- |
+| uncert | q_nar | `unc_a_q` | A box is narrow when its width is below this share of the predicted width (share). | 0.8730 | -- |
+| uncert | θ_nar | `unc_u_a` | Uncertainty above which a narrow box is refused (uncertainty in [0, 1]). | 0.2665 | -- |
+| uncert | n_nar | `unc_a_hold` | Frames after which a held track takes the narrow box, first case of the hold (frames). | 5 | -- |
+| uncert | θ_rel | `unc_nb_u` | Uncertainty below which the penalty relief is allowed (uncertainty in [0, 1]). | 0.5484 | -- |
+| uncert | c_hid | `unc_hid_cover` | Share of the predicted box that a box of another track must cover to mark the track hidden (area share). | 0.2749 | -- |
+| uncert | k_v | `unc_hid_kv` | Growth of the hidden corridor per frame (box widths per frame). | 0.0383 | -- |
+| uncert | ℓ_hid | `unc_hid_life` | Factor on the maximum lost time of a hidden track. | 2.8580 | -- |
+| uncert | θ_lost | `unc_u_react` | Uncertainty above which a Lost track cannot take the box (uncertainty in [0, 1]). | 0.8418 | -- |
+| uncert | θ_start | `unc_u_birth` | Uncertainty above which a box inside a track starts no track (uncertainty in [0, 1]). | 0.6259 | -- |
+| uncert | n_out | `unc_b_max` | Frames for which a Lost track writes its predicted box (frames). | 2 | -- |
+| edge | v_min | `edge_to_vmin` | Least exit speed of an exiting track (pixels per frame). | 1.5000 | -- |
+| edge | ρ_max | `edge_to_rup` | Height-ratio limit of the guard (ratio to the 90th-percentile box height). | 1.6200 | -- |
+| edge | ν_late | `edge_to_von` | Visible share at or below which the bottom-edge test acts (full widths). | 0.3000 | -- |
+| edge | δ_dn | `edge_to_ydn` | Limit of the bottom-edge jump downward (median box heights). | 0.1000 | -- |
+| edge | δ_up | `edge_to_yup` | Limit of the bottom-edge jump upward (median box heights). | 0.1100 | -- |
+| edge | ν_end | `END_VIS` | Visible share at or below which the end rule ends a track (full widths); fixed, not searched. | 0.3000 | -- |
 
 ## Numbers of the text
 
@@ -356,12 +308,12 @@ Pooled over the 23 test sequences
 - without the modifications: MOTA 95.22, IDF1 94.07, HOTA 88.41
 - with the modifications: MOTA 95.22, IDF1 94.82, HOTA 88.90
 
-Identity errors over all eight inputs, without and with both modifications
+Identity errors over all eight inputs, without and with both modifications (not in the paper)
 - train: 88 and 48
 - val: 38 and 21
 - test: 37 and 19
 
-## Without single parts of uncert (Appendix D)
+## Without single parts of uncert (Appendix D.4)
 
 | Without | Identity errors, train | val | test | Sequences with other tracks |
 |---|---:|---:|---:|---:|

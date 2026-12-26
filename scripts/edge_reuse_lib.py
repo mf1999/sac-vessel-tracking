@@ -3,7 +3,7 @@ edge_reuse_lib.py
 -----------------
 The ``edge`` modification of TrackTrack: rules for the left and right image border. The module holds each rule, and
 ``tracktrack_lib.UncertTracker`` calls it at its hook points. The modification runs alone or together with ``uncert``. The
-names of the rules are those of the paper (Section 4 and the appendix on the parameters).
+names of the rules are those of the paper (Table 2); docs/trackers.md gives the full form of each rule and its values.
 
 The failure
 ~~~~~~~~~~~
@@ -39,7 +39,8 @@ modification byte by byte (``analysis/check_modifications.py --off``).
 * End rule, ``END_VIS`` (a constant): a track that the bottom-edge test blocked and that takes no other box ends when its
   visible share is between 0 and ``END_VIS``. A Lost track that is predicted fully outside keeps its normal lifetime.
 * Inner-edge test, ``ij_fr`` (inf): an exiting track cannot match a box at its border whose inner edge lies back in the
-  image by at least ``ij_fr`` of the full width, against the predicted inner edge and against each of the last ``NREF`` boxes.
+  image by at least ``ij_fr`` of the full width, against the predicted inner edge
+  and against the inner edge nearest to the border among the last ``NREF`` boxes.
 * Exit memory, ``to_gmem_n`` (0): the height test also acts on a track that no longer exits, when the track exited during
   some ``NREF`` consecutive boxes among its last ``to_gmem_n`` boxes.
 * Front hold, ``fh_vmax`` (-inf), ``fh_cov``, ``fh_nmax``: one box covers an exiting track i and a track k in front of it, and i

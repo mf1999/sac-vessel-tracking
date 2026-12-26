@@ -35,7 +35,7 @@ module calls them at these points of a frame:
      the hidden corridor,
   4. in the assignment (``_uncert_assignment``): these inputs change the cost matrix,
   5. after the first stage: the uncertainty veto, the front hold and the reverse hold, and the overlap re-check,
-  6. for each match: the uncertain Kalman update, the appearance freeze, the shape reset and the narrow-box hold,
+  6. for each match: the Kalman update with u, the appearance freeze, the shape reset and the narrow-box hold,
   7. for each unmatched track: the mark of the hidden corridor, the end rule and the state reset at a loss,
   8. at the end: the exit end, the duplicate end, the start block and the Lost-track output.
 
@@ -304,7 +304,7 @@ class UncertTrack(_tt.Track):
             self.edge.add(frame_id, self.box, self.args.img_w)
 
     def update(self, frame_id, detection):
-        # The published Track.update with the uncertain Kalman update and the appearance freeze.
+        # The published Track.update with the Kalman update of ``uncert`` and the appearance freeze.
         cfg = self.args.unc
         conf = detection.score
         if cfg.kR > 0:

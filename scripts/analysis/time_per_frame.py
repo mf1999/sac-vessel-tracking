@@ -1,7 +1,7 @@
 """
 time_per_frame.py
 -----------------
-Time per frame of the detector, the two appearance models and the tracker (Section 5.1 of the paper).
+Time per frame of the detector, the two appearance models and the tracker (Table 3 of the paper).
 
 Networks: 50 consecutive frames from the middle of each of the 23 test sequences (1150 frames), one frame at a time,
 after 60 warm-up frames. The clock stops when the GPU has finished. Image loading is not counted. The appearance models
@@ -13,8 +13,7 @@ with ``uncert`` and ``edge``. The time covers the whole call, reading the detect
 
 The detector prepares each image on the CPU. By default glibc returns that memory to the system after each frame and
 takes it again for the next one, which costs about 6 ms per frame (13,000 page faults; the output gives their number).
-The paper reports this default, and also the times with these variables set before the command, which keep the memory in
-the process:
+The paper reports this default. These variables, set before the command, keep the memory in the process:
 
     MALLOC_MMAP_THRESHOLD_=1073741824 MALLOC_TRIM_THRESHOLD_=8589934592 MALLOC_TOP_PAD_=268435456
 
