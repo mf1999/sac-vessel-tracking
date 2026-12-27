@@ -276,10 +276,10 @@ The counts of the table. The paper also says what each rule does, and [`trackers
 | uncert | n_out | `unc_b_max` | Frames for which a Lost track writes its predicted box (frames). | 2 | -- |
 | edge | v_min | `edge_to_vmin` | Least exit speed of an exiting track (pixels per frame). | 1.5000 | -- |
 | edge | ρ_max | `edge_to_rup` | Height-ratio limit of the guard (ratio to the 90th-percentile box height). | 1.6200 | -- |
-| edge | ν_late | `edge_to_von` | Visible share at or below which the bottom-edge test acts (full widths). | 0.3000 | -- |
+| edge | φ_late | `edge_to_von` | Visible share at or below which the bottom-edge test acts (full widths). | 0.3000 | -- |
 | edge | δ_dn | `edge_to_ydn` | Limit of the bottom-edge jump downward (median box heights). | 0.1000 | -- |
 | edge | δ_up | `edge_to_yup` | Limit of the bottom-edge jump upward (median box heights). | 0.1100 | -- |
-| edge | ν_end | `END_VIS` | Visible share at or below which the end rule ends a track (full widths); fixed, not searched. | 0.3000 | -- |
+| edge | φ_end | `END_VIS` | Visible share at or below which the end rule ends a track (full widths); fixed, not searched. | 0.3000 | -- |
 
 ## Numbers of the text
 

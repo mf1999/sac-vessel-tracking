@@ -365,12 +365,12 @@ P_UNCERT_2 = [
 P_EDGE = [
     ("v_min", "edge_to_vmin", "Least exit speed of an exiting track (pixels per frame)."),
     ("ρ_max", "edge_to_rup", "Height-ratio limit of the guard (ratio to the 90th-percentile box height)."),
-    ("ν_late", "edge_to_von", "Visible share at or below which the bottom-edge test acts (full widths)."),
+    ("φ_late", "edge_to_von", "Visible share at or below which the bottom-edge test acts (full widths)."),
     ("δ_dn", "edge_to_ydn", "Limit of the bottom-edge jump downward (median box heights)."),
     ("δ_up", "edge_to_yup", "Limit of the bottom-edge jump upward (median box heights)."),
     ("--", "edge_ij_fr", "Limit of the inner-edge test (full widths)."),
     ("--", "edge_to_gmem_n", "Number of recent boxes that the exit memory searches (boxes)."),
-    ("ν_end", "END_VIS", "Visible share at or below which the end rule ends a track (full widths); fixed, not searched."),
+    ("φ_end", "END_VIS", "Visible share at or below which the end rule ends a track (full widths); fixed, not searched."),
     ("--", "edge_fh_vmax", "Visible share of the exiting track at or below which a front hold can start (full widths)."),
     ("--", "edge_fh_cov", "Share of the predicted box of the nearer track that the box must cover (area share)."),
     ("--", "edge_fh_nmax", "Maximum length of one front hold (frames)."),
@@ -403,7 +403,7 @@ CONSTANTS = [
     (erl, "NREF", "edge: recent boxes for the inner-edge line, the median height, the second reference of the inner-edge test and each run of the exit memory."),
     (erl, "NWU", "edge: boxes that touch no border, kept for the full width."),
     (erl, "MIN_REC", "edge: boxes that a record needs before a rule reads it."),
-    (erl, "END_VIS", "edge: visible share ν_end of the end rule (full widths)."),
+    (erl, "END_VIS", "edge: visible share φ_end of the end rule (full widths)."),
 ]
 
 

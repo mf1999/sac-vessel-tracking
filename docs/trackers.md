@@ -245,12 +245,12 @@ Track k is then held. The *exit frame* of i is set once: the present frame plus 
 |---|---|---|---:|
 | v_min | `edge_to_vmin` | Least exit speed of an exiting track (pixels per frame). | 1.5000 |
 | ρ_max | `edge_to_rup` | Height-ratio limit of the guard (ratio to the 90th-percentile box height). | 1.6200 |
-| ν_late | `edge_to_von` | Visible share at or below which the bottom-edge test acts (full widths). | 0.3000 |
+| φ_late | `edge_to_von` | Visible share at or below which the bottom-edge test acts (full widths). | 0.3000 |
 | δ_dn | `edge_to_ydn` | Limit of the bottom-edge jump downward (median box heights). | 0.1000 |
 | δ_up | `edge_to_yup` | Limit of the bottom-edge jump upward (median box heights). | 0.1100 |
 | -- | `edge_ij_fr` | Limit of the inner-edge test (full widths). | 0.2000 |
 | -- | `edge_to_gmem_n` | Number of recent boxes that the exit memory searches (boxes). | 22 |
-| ν_end | `END_VIS` | Visible share at or below which the end rule ends a track (full widths); fixed, not searched. | 0.3000 |
+| φ_end | `END_VIS` | Visible share at or below which the end rule ends a track (full widths); fixed, not searched. | 0.3000 |
 | -- | `edge_fh_vmax` | Visible share of the exiting track at or below which a front hold can start (full widths). | 0.3000 |
 | -- | `edge_fh_cov` | Share of the predicted box of the nearer track that the box must cover (area share). | 0.9000 |
 | -- | `edge_fh_nmax` | Maximum length of one front hold (frames). | 60 |
@@ -282,7 +282,7 @@ No search varies these values.
 | `NREF` | edge: recent boxes for the inner-edge line, the median height, the second reference of the inner-edge test and each run of the exit memory. | 10 |
 | `NWU` | edge: boxes that touch no border, kept for the full width. | 50 |
 | `MIN_REC` | edge: boxes that a record needs before a rule reads it. | 3 |
-| `END_VIS` | edge: visible share ν_end of the end rule (full widths). | 0.3000 |
+| `END_VIS` | edge: visible share φ_end of the end rule (full widths). | 0.3000 |
 
 ### Switches, and rules that are off
 
