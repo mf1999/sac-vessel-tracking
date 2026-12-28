@@ -157,15 +157,16 @@ def dataset_statistics() -> None:
             for i, *box in gt[f]:
                 tracks.setdefault(i, []).append(box)
         per[role].append((info["seq_length"], [len(t) for t in tracks.values()],
-                          len(ev.gt_gaps(gt, w, float(info["im_height"]))[0]),
+                          [b - a - 1 for _, a, b, *_ in ev.gt_gaps(gt, w, float(info["im_height"]))[0]],
                           sum(at_border(t[0]) for t in tracks.values()), sum(at_border(t[-1]) for t in tracks.values())))
     cols = []
     for part in (*per.values(), sum(per.values(), [])):
-        frames, lens = sum(p[0] for p in part), [x for p in part for x in p[1]]
+        frames, lens, gaps = sum(p[0] for p in part), [x for p in part for x in p[1]], [x for p in part for x in p[2]]
         cols.append((len(part), n(frames), f"{frames / FPS / 60:.1f}", len(lens), n(sum(lens)), f"{sum(lens) / frames:.2f}",
-                     f"{np.median(lens):.1f}", *(sum(p[i] for p in part) for i in (2, 3, 4))))
+                     f"{np.median(lens):.1f}", len(gaps), f"{np.median(gaps):.1f}", *(sum(p[i] for p in part) for i in (3, 4))))
     names = ("Sequences", "Frames", "Duration (min)", "GT tracks", "GT boxes", "GT boxes per frame",
-             "Track length (frames)", "Occlusion gaps", "Starts at image border", "Ends at image border")
+             "Track length (frames)", "Occlusion gaps", "Gap length (frames)", "Starts at image border",
+             "Ends at image border")
     show("1", "statistics of the dataset", ("Statistic", "Train", "Val", "Test", "Total"),
          [(name, *(c[i] for c in cols)) for i, name in enumerate(names)])
 

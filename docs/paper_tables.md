@@ -16,6 +16,7 @@ Tables S.1 to S.5 (all parameters and the fixed constants) are not in the paper.
 | GT boxes per frame | 1.32 | 1.36 | 1.29 | 1.32 |
 | Track length (frames) | 403.0 | 370.5 | 386.0 | 393.0 |
 | Occlusion gaps | 22 | 8 | 11 | 41 |
+| Gap length (frames) | 34.0 | 30.5 | 22.0 | 32.0 |
 | Starts at image border | 123 | 49 | 52 | 224 |
 | Ends at image border | 109 | 44 | 52 | 205 |
 
